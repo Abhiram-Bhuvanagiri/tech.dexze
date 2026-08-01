@@ -1,0 +1,790 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dexze | Premium Web Design Studio</title>
+<meta name="description" content="Dexze creates high-converting, fast, and modern websites designed to help your business grow faster online.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&display=swap" rel="stylesheet">
+<style>
+/* ===== RESET & BASE ===== */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+body{font-family:'Inter',system-ui,-apple-system,sans-serif;min-height:100vh;display:flex;flex-direction:column;background:#fcfbf7;overflow-x:hidden;color:#0f0f0f}
+h1, h2, h3, h4, h5, h6, .section-title, .service-title, .feature-title { font-family: 'Playfair Display', serif !important; }
+img{max-width:100%;height:auto;display:block}
+a{text-decoration:none;color:inherit}
+button{cursor:pointer;border:none;background:none;font-family:inherit}
+ul{list-style:none}
+input,select,textarea{font-family:inherit}
+/* ===== TOAST ===== */
+.toast-container{position:fixed;bottom:24px;right:24px;z-index:9999;display:flex;flex-direction:column;gap:10px}
+.toast{padding:14px 24px;border-radius:12px;font-size:14px;font-weight:500;color:#fff;opacity:0;transform:translateY(20px);animation:toastIn .3s ease forwards;box-shadow:0 10px 40px rgba(0,0,0,.15)}
+.toast.success{background:#0f0f0f}
+.toast.error{background:#dc2626}
+.toast.hide{animation:toastOut .3s ease forwards}
+@keyframes toastIn{to{opacity:1;transform:translateY(0)}}
+@keyframes toastOut{to{opacity:0;transform:translateY(20px)}}
+/* ===== NAVBAR ===== */
+.navbar{position:fixed;top:40px;left:0;z-index:50;width:100%;transition:all .5s ease}
+.navbar.hidden{transform:translateY(-40px);opacity:0}
+.navbar-inner{margin:0 auto;display:flex;width:100%;max-width:1700px;align-items:center;justify-content:space-between;padding:0 20px}
+.navbar-logo{display:flex;align-items:center}
+.navbar-logo img{height:40px;width:auto;object-fit:contain}
+.navbar-cta{display:inline-flex;height:48px;align-items:center;justify-content:center;border-radius:9999px;background:linear-gradient(to right, #fff 50%, #000 50%);background-size:200% 100%;background-position:right bottom;padding:0 40px;font-size:14px;font-weight:600;color:#fff;transition:all .5s ease;border:1px solid transparent}
+.navbar-cta:hover{background-position:left bottom;transform:scale(1.03);box-shadow:0 10px 30px rgba(0,0,0,.15);color:#000;border-color:#000}
+/* ===== HERO ===== */
+.hero { background: #fcfbf7; padding: 200px 0 120px; display: flex; align-items: center; min-height: 80vh; }
+.hero-inner { margin: 0 auto; width: 100%; max-width: 1700px; padding: 0 20px; position: relative; }
+.hero-content { width: 100%; max-width: 1400px; text-align: left; position: relative; z-index: 2; }
+.hero-image-bg { position: absolute; right: 40px; top: 50%; transform: translateY(-50%); z-index: 1; max-width: 48%; opacity: 0.9; }
+.hero-image-bg img { width: 100%; height: auto; object-fit: contain; }
+.hero h1 { font-family: 'Playfair Display', serif !important; font-size: 48px !important; font-weight: 400 !important; line-height: 1.1 !important; color: #1a1a1a !important; letter-spacing: -0.02em !important; margin: 0 0 0 -0.06em; }
+.hero h1 .highlight { position: relative; display: inline-block; white-space: nowrap; z-index: 1; }
+.hero h1 .highlight svg { position: absolute; top: 50%; left: 48%; width: 120%; height: 160%; transform: translate(-50%, -50%); overflow: visible; z-index: -1; }
+.hero h1 .highlight svg path { stroke-dasharray: 2000; stroke-dashoffset: 0; animation: drawCircle 2.5s ease-out forwards; }
+@keyframes drawCircle { from { stroke-dashoffset: 2000; } to { stroke-dashoffset: 0; } }
+.hero-desc { margin-top: 40px !important; max-width: 800px !important; font-size: 18px !important; font-weight: 400 !important; line-height: 1.6 !important; color: #333 !important; }
+.hero-cta-link { margin-top: 48px; display: flex; flex-wrap: wrap; gap: 40px; align-items: center; }
+.hero-cta-link a { display: inline-flex; align-items: center; gap: 12px; font-size: 13px; font-weight: 600; letter-spacing: 0.15em; text-transform: uppercase; color: #1a1a1a; transition: opacity 0.3s ease; text-decoration: none; }
+.hero-cta-link a:hover { opacity: 0.6; }
+.hero-cta-link .arrow { color: #e35238; font-size: 22px; font-weight: 400; line-height: 1; margin-bottom: 2px; }
+@media(min-width: 768px) { .hero h1 { font-size: 68px !important; } .hero-desc { font-size: 20px !important; } }
+@media(min-width: 1280px) { .hero h1 { font-size: 85px !important; } .hero-desc { font-size: 22px !important; margin-top: 60px !important; } .hero-cta-link { margin-top: 60px; } }
+/* ===== TRUSTED ===== */
+.trusted{position:relative;overflow:hidden;background:#fcfbf7;padding:80px 0 160px}
+.trusted-inner{margin:0 auto;width:100%;max-width:1400px;padding:0 20px}
+.trusted-label{margin-bottom:80px;display:flex;align-items:center;justify-content:center;gap:24px}
+.trusted-label::before,.trusted-label::after{content:'';flex:1;height:1px;background:rgba(0,0,0,.08)}
+.trusted-label p{font-size:13px;font-weight:600;letter-spacing:.15em;text-transform:uppercase;color:rgba(0,0,0,.4);white-space:nowrap;margin:0}
+.trusted-logos{display:grid;grid-template-columns:repeat(2, 1fr);gap:60px 40px;align-items:center;justify-items:center}
+@media(min-width: 1024px) { .trusted-logos { grid-template-columns: repeat(5, 1fr); gap:120px 80px; } }
+@media(min-width: 1280px) { .trusted-logos { grid-template-columns: repeat(5, 1fr); gap:140px 100px; } }
+.trusted-logo{display:flex;align-items:center;justify-content:center;opacity:.6;filter:grayscale(1) contrast(1.2);transition:all .3s ease;width:100%}
+.trusted-logo:hover{opacity:1;filter:grayscale(0) contrast(1)}
+.trusted-logo img{max-height:64px;width:auto;max-width:200px;object-fit:contain;mix-blend-mode:multiply;transition:all .3s ease}
+/* ===== SERVICES ===== */
+.services{position:relative;overflow:hidden;background:#fcfbf7;padding:120px 0}
+.services-inner{position:relative;margin:0 auto;width:100%;max-width:1400px;padding:0 20px}
+.section-header{margin:0 auto;max-width:1000px;text-align:center;margin-bottom:80px}
+.section-heading{font-size:36px;font-weight:700;line-height:1.1;letter-spacing:-.04em;color:#111;font-family:'Inter',sans-serif !important}
+.section-heading span.italic{font-family:'Playfair Display',serif !important;font-style:italic;font-weight:400;letter-spacing:0}
+.section-desc{margin:24px auto 0;max-width:680px;font-size:18px;line-height:1.6;color:rgba(0,0,0,.5);font-family:'Inter',sans-serif}
+.services-eyebrow{font-size:22px;font-weight:400;color:#111;margin-bottom:24px;text-align:left;font-family:'Inter',sans-serif}
+.services-grid{display:grid;grid-template-columns:1fr;gap:24px}
+.service-card{position:relative;overflow:hidden;border-radius:12px;background:#151515;padding:60px 40px;display:flex;flex-direction:column;transition:all .3s ease}
+.service-card:hover{transform:translateY(-4px);box-shadow:0 20px 40px rgba(0,0,0,.15)}
+.service-step{font-size:14px;color:rgba(255,255,255,.5);font-family:'Inter',sans-serif;margin-bottom:20px}
+.service-card .service-title{font-size:28px;font-weight:600;color:#fff;letter-spacing:-.03em;font-family:'Inter',sans-serif !important;margin:0 0 20px 0}
+.service-card .service-desc{font-size:15px;line-height:1.7;color:rgba(255,255,255,.6);font-family:'Inter',sans-serif;margin:0}
+.service-header{display:flex;align-items:center;justify-content:space-between}
+.service-number{display:flex;align-items:center;gap:16px}
+.service-number span{font-size:15px;font-weight:700;letter-spacing:.05em;color:#6d5cff}
+.service-number-line{height:1px;width:56px;background:rgba(109,92,255,.3)}
+.service-icon{display:flex;height:48px;width:48px;align-items:center;justify-content:center;border-radius:16px;background:rgba(109,92,255,.05);color:#6d5cff;transition:all .5s ease}
+.service-card:hover .service-icon{background:#6d5cff;color:#fff;box-shadow:0 10px 30px rgba(109,92,255,.3)}
+.service-title{margin-top:32px;font-size:28px;font-weight:600;letter-spacing:-.04em;color:#0f0f0f}
+.service-list{margin-top:24px;display:flex;flex-direction:column;gap:12px;list-style:none;padding:0;margin-bottom:0}
+.service-list li{display:flex;align-items:center;gap:12px;font-size:15px;color:rgba(255,255,255,.6);transition:all .3s ease;font-family:'Inter',sans-serif}
+.service-card:hover .service-list li{color:#fff}
+.service-dot{height:4px;width:4px;border-radius:50%;background:#fff;flex-shrink:0;opacity:0.3;transition:all .3s ease}
+.service-card:hover .service-dot{opacity:1;transform:scale(1.2)}
+.services-divider{margin:96px auto 0;height:1px;width:100%;max-width:1700px;background:rgba(0,0,0,.06)}
+/* ===== WHY CHOOSE ===== */
+.whychoose{position:relative;overflow:hidden;background:#fcfbf7;padding:120px 0}
+.whychoose-inner{position:relative;margin:0 auto;width:100%;max-width:1400px;padding:0 20px}
+.whychoose-layout{display:grid;grid-template-columns:1fr;gap:60px}
+.whychoose-left{max-width:600px}
+.whychoose-eyebrow{font-size:13px;font-weight:600;letter-spacing:0.15em;text-transform:uppercase;color:#111;margin-bottom:24px;font-family:'Inter',sans-serif}
+.whychoose-heading{font-size:42px;font-weight:700;line-height:1.1;letter-spacing:-.04em;color:#111;font-family:'Inter',sans-serif !important}
+.whychoose-heading span.italic{font-family:'Playfair Display',serif !important;font-style:italic;font-weight:400;letter-spacing:0}
+.whychoose-desc{margin-top:32px;max-width:560px;font-size:16px;line-height:1.8;color:rgba(0,0,0,.6);font-family:'Inter',sans-serif}
+.whychoose-stats{margin-top:64px;display:flex;gap:48px;align-items:flex-start}
+.stat-item{display:flex;flex-direction:column;gap:8px}
+.stat-icon{display:flex;align-items:center;justify-content:center;height:40px;width:40px;border-radius:50%;background:rgba(0,0,0,.04);color:#111;margin-bottom:8px}
+.stat-number{font-size:36px;font-weight:400;letter-spacing:-.03em;color:#111;font-family:'Playfair Display',serif !important}
+.stat-label{font-size:13px;color:rgba(0,0,0,.5);font-family:'Inter',sans-serif}
+.whychoose-cta{margin-top:64px}
+.whychoose-cta a{display:inline-flex;align-items:center;gap:12px;font-size:16px;font-weight:600;color:#111;text-transform:none;letter-spacing:0;text-decoration:none;border-bottom:1px solid rgba(0,0,0,.2);padding-bottom:4px;transition:all .3s ease;font-family:'Inter',sans-serif}
+.whychoose-cta a:hover{opacity:.6;border-color:transparent}
+.whychoose-cta .arrow{font-size:18px;font-weight:400;transition:transform .3s ease}
+.whychoose-cta a:hover .arrow{transform:translateX(4px)}
+.whychoose-features{display:flex;flex-direction:column}
+.feature-row{position:relative;display:grid;grid-template-columns:40px 64px 1fr;gap:24px;align-items:start;border-top:1px solid rgba(0,0,0,.08);padding:40px 0;transition:all .5s ease}
+.feature-number{font-size:26px;color:#111;font-family:'Playfair Display',serif !important;margin-top:16px}
+.feature-icon{display:flex;height:64px;width:64px;align-items:center;justify-content:center;border-radius:12px;border:1px solid rgba(0,0,0,.08);background:#fcfbf7;color:#111;flex-shrink:0}
+.feature-content{display:flex;flex-direction:column;gap:12px;margin-top:12px}
+.feature-title{font-size:20px;font-weight:600;letter-spacing:-.02em;color:#111;font-family:'Inter',sans-serif !important;margin:0}
+.feature-desc{max-width:500px;font-size:15px;line-height:1.6;color:rgba(0,0,0,.55);font-family:'Inter',sans-serif;margin:0}
+/* ===== TESTIMONIALS ===== */
+.testimonials{position:relative;overflow:hidden;background:#fcfbf7;padding:120px 0}
+.testimonials-inner{position:relative;margin:0 auto;width:100%;max-width:1600px;padding:0 20px}
+.testimonials-grid{margin-top:80px;display:grid;grid-template-columns:1fr;gap:40px}
+.testimonial-item{position:relative;display:flex;flex-direction:column;padding:32px 0;border-top:1px solid rgba(0,0,0,.08)}
+.testimonial-quote-icon{font-size:72px;line-height:1;font-family:'Playfair Display',serif;color:#111;margin-bottom:16px}
+.testimonial-title{font-size:20px;font-weight:600;line-height:1.4;letter-spacing:-.02em;color:#111;font-family:'Inter',sans-serif;margin-bottom:16px}
+.testimonial-review{font-size:15px;line-height:1.8;color:rgba(0,0,0,.55);font-family:'Inter',sans-serif;margin-bottom:40px;flex-grow:1}
+.testimonial-user{display:flex;align-items:center;gap:16px;margin-top:auto}
+.testimonial-avatar{height:48px;width:48px;border-radius:50%;overflow:hidden;flex-shrink:0;background:rgba(0,0,0,.04)}
+.testimonial-avatar img{width:100%;height:100%;object-fit:cover}
+.testimonial-name{font-size:15px;font-weight:600;color:#111;font-family:'Inter',sans-serif}
+.testimonial-role{font-size:13px;color:rgba(0,0,0,.5);font-family:'Inter',sans-serif}
+.testimonials-intro{padding:32px 0;display:flex;flex-direction:column}
+.testimonials-intro-heading{font-size:42px;font-weight:700;line-height:1.1;letter-spacing:-.04em;color:#111;font-family:'Inter',sans-serif !important;margin-bottom:24px}
+.testimonials-intro-heading span.italic{font-family:'Playfair Display',serif !important;font-style:italic;font-weight:400;letter-spacing:0}
+.testimonials-intro-desc{font-size:15px;line-height:1.8;color:rgba(0,0,0,.55);font-family:'Inter',sans-serif;margin-bottom:40px}
+.testimonials-intro-cta a{display:inline-flex;align-items:center;gap:12px;font-size:15px;font-weight:600;color:#111;text-transform:none;letter-spacing:0;text-decoration:none;border-bottom:1px solid rgba(0,0,0,.2);padding-bottom:4px;transition:all .3s ease;font-family:'Inter',sans-serif}
+.testimonials-intro-cta a:hover{opacity:.6;border-color:transparent}
+.testimonials-intro-cta .arrow{font-size:18px;font-weight:400;transition:transform .3s ease}
+.testimonials-intro-cta a:hover .arrow{transform:translateX(4px)}
+.testimonials-divider{margin:96px auto 0;height:1px;width:100%;max-width:1700px;background:rgba(0,0,0,.06)}
+/* ===== CONTACT ===== */
+.contact{position:relative;margin:0 auto;width:100%;max-width:1700px;padding:96px 20px 96px}
+.contact-glow-left{position:absolute;left:-200px;top:120px;height:500px;width:500px;border-radius:50%;background:rgba(124,92,255,.1);filter:blur(80px)}
+.contact-glow-right{position:absolute;right:-200px;bottom:120px;height:500px;width:500px;border-radius:50%;background:rgba(124,92,255,.1);filter:blur(80px)}
+.contact-header{margin:0 auto 64px;max-width:760px;text-align:center}
+.contact-heading{font-size:42px;font-weight:600;line-height:1.15;letter-spacing:-.02em;color:#111;font-family:'Inter',sans-serif !important}
+.contact-heading span.italic{font-family:'Playfair Display',serif !important;font-style:italic;font-weight:400;letter-spacing:0}
+.contact-layout{display:grid;gap:32px}
+.contact-left{position:relative;overflow:hidden;border-radius:36px;border:1px solid rgba(0,0,0,.06);background:#0f0f0f;padding:32px}
+.contact-left-glow{position:absolute;left:0;top:0;height:208px;width:208px;border-radius:50%;background:rgba(124,92,255,.2);filter:blur(80px)}
+.contact-left-inner{position:relative}
+.contact-left h3{font-size:28px;font-weight:600;line-height:1.4;letter-spacing:-.03em;color:#fff;font-family:'Inter',sans-serif !important}
+.contact-left-desc{margin-top:24px;max-width:420px;font-size:15px;line-height:1.7;color:rgba(255,255,255,.6);font-family:'Inter',sans-serif}
+.contact-info-list{margin-top:48px;display:flex;flex-direction:column;gap:20px}
+.contact-info-item{display:flex;align-items:flex-start;gap:16px;border-radius:24px;border:1px solid rgba(255,255,255,.08);background:rgba(255,255,255,.03);padding:20px;backdrop-filter:blur(20px)}
+.contact-info-icon{display:flex;height:48px;width:48px;align-items:center;justify-content:center;border-radius:16px;background:rgba(255,255,255,.06);color:#fff;flex-shrink:0}
+.contact-info-label{font-size:14px;color:rgba(255,255,255,.5);font-family:'Inter',sans-serif}
+.contact-info-value{margin-top:4px;display:block;font-size:16px;font-weight:600;color:#fff;font-family:'Inter',sans-serif}
+a.contact-info-value:hover{opacity:.8}
+.contact-socials{margin-top:48px;display:flex;align-items:center;gap:16px}
+.social-link{display:flex;height:48px;width:48px;align-items:center;justify-content:center;border-radius:50%;border:1px solid rgba(255,255,255,.08);background:rgba(255,255,255,.03);color:rgba(255,255,255,.6);transition:all .3s ease}
+.social-link:hover{background:rgba(255,255,255,.06);color:#fff}
+.contact-right{position:relative;overflow:hidden;border-radius:36px;border:1px solid rgba(0,0,0,.06);background:rgba(255,255,255,.7);padding:32px;box-shadow:0 10px 40px rgba(0,0,0,.04);backdrop-filter:blur(20px)}
+.contact-right-glow{position:absolute;right:0;top:0;height:208px;width:208px;border-radius:50%;background:rgba(124,92,255,.1);filter:blur(80px)}
+.contact-form{position:relative}
+.form-row{display:grid;gap:20px}
+.form-row-2{grid-template-columns:1fr}
+.form-group{margin-bottom:0}
+.form-label{display:block;margin-bottom:12px;font-size:15px;font-weight:600;color:#111;font-family:'Inter',sans-serif}
+.form-input,.form-select,.form-textarea{width:100%;border-radius:12px;border:1px solid rgba(0,0,0,.08);background:#fcfbf7;padding:0 20px;font-size:15px;color:#111;outline:none;transition:all .3s ease;font-family:'Inter',sans-serif}
+.form-input::placeholder,.form-textarea::placeholder{color:rgba(0,0,0,.4)}
+.form-input:focus,.form-select:focus,.form-textarea:focus{border-color:#111}
+.form-input,.form-select{height:56px}
+.form-select{appearance:none;cursor:pointer;padding-right:48px}
+.form-textarea{padding:16px 20px;resize:vertical}
+.form-mt{margin-top:20px}
+.btn-submit{display:inline-flex;height:56px;align-items:center;justify-content:center;gap:8px;border-radius:12px;background:linear-gradient(to right, #fff 50%, #111 50%);background-size:200% 100%;background-position:right bottom;padding:0 32px;font-size:15px;font-weight:600;color:#fff;margin-top:28px;transition:all .5s ease;border:1px solid transparent;cursor:pointer;font-family:'Inter',sans-serif}
+.btn-submit:hover{background-position:left bottom;transform:scale(1.02);color:#111;border-color:#111}
+.btn-submit:disabled{opacity:.5;cursor:not-allowed;transform:none}
+.btn-submit svg{transition:transform .3s ease}
+.btn-submit:hover svg{transform:translateX(4px)}
+/* ===== FOOTER ===== */
+.footer{position:relative;overflow:hidden;background:#0f0f0f}
+.footer-glow{position:absolute;left:50%;top:0;height:300px;width:300px;transform:translateX(-50%);border-radius:50%;background:rgba(124,92,255,.1);filter:blur(80px)}
+.footer-inner{position:relative;margin:0 auto;display:flex;width:100%;max-width:1700px;flex-direction:column;align-items:center;justify-content:space-between;gap:20px;padding:32px 20px;text-align:center}
+.footer-copyright{font-size:13px;color:rgba(255,255,255,.35)}
+.footer-copyright a{transition:color .3s ease}
+.footer-copyright a:hover{color:rgba(255,255,255,.7)}
+.footer-links{display:flex;align-items:center;gap:24px}
+.footer-link{font-size:13px;color:rgba(255,255,255,.35);transition:all .3s ease}
+.footer-link:hover{color:rgba(255,255,255,.7)}
+/* ===== RESPONSIVE ===== */
+@media(min-width:640px){
+  .navbar-inner{padding:0 32px}
+  .hero-inner{padding:0 32px}
+  .hero h1{font-size:50px}
+  .hero-buttons{flex-direction:row}
+  .trusted-inner{padding:0 32px}
+  .services-inner{padding:0 32px}
+  .section-heading{font-size:42px}
+  .whychoose-inner{padding:0 32px}
+  .whychoose-heading{font-size:42px}
+  .whychoose-stats{gap:32px}
+  .testimonials-inner{padding:0 32px}
+  .contact{padding-left:32px;padding-right:32px}
+  .contact-heading{font-size:52px}
+  .contact-left{padding:40px}
+  .contact-right{padding:40px}
+  .form-row-2{grid-template-columns:1fr 1fr}
+  .footer-inner{flex-direction:row;gap:0;padding:32px;text-align:left}
+  .footer-copyright{font-size:14px}
+  .footer-link{font-size:14px}
+}
+@media(min-width:768px){
+  .hero-inner{flex-direction:row;align-items:center;justify-content:space-between}
+  .hero-content{flex:0.95}
+  .hero h1{font-size:45px}
+  .hero-mobile-img{display:none}
+  .hero-visual{display:flex;flex:1.1}
+  .services-grid{grid-template-columns:1fr 1fr}
+  .testimonials-grid{grid-template-columns:1fr 1fr}
+}
+@media(min-width:1024px){
+  .navbar-inner{padding:0 56px}
+
+  .hero-inner{padding:0 56px}
+  .hero-buttons{flex-direction:row}
+  .trusted-inner{padding:0 56px}
+  .services-inner{padding:0 56px}
+  .services-grid{grid-template-columns:1fr 1fr 1fr}
+  .section-heading{font-size:56px}
+  .whychoose{padding:160px 0}
+  .whychoose-inner{padding:0 56px}
+  .whychoose-layout{grid-template-columns:1fr 1.2fr;align-items:start;gap:120px}
+  .whychoose-heading{font-size:56px}
+  .testimonials{padding:160px 0}
+  .testimonials-inner{padding:0 56px}
+  .testimonials-grid{grid-template-columns:repeat(3,1fr);gap:40px}
+  .testimonials-intro{grid-column:1 / span 1;grid-row:1 / span 2;border-left:1px solid rgba(0,0,0,.08);padding-left:32px;margin-left:-32px}
+  .contact{padding:128px 56px}
+  .contact-heading{font-size:64px}
+  .contact-layout{grid-template-columns:.9fr 1.1fr}
+  .footer-inner{padding:32px 56px}
+}
+@media(min-width:1280px){
+  .navbar-inner{padding:0 80px}
+  .hero-inner{padding:0 80px}
+  .hero h1{font-size:55px}
+  .hero-desc{font-size:20px}
+  .hero-visual-wrap img{max-width:980px;transform:translateY(40px)}
+  .trusted-inner{padding:0 80px}
+  .services-inner{padding:0 80px}
+  .services-grid{grid-template-columns:1fr 1fr 1fr}
+  .whychoose-inner{padding:0 80px}
+  .testimonials-inner{padding:0 80px}
+  .testimonials-grid{grid-template-columns:repeat(3,1fr);gap:40px 60px}
+  .contact{padding-left:80px;padding-right:80px}
+  .footer-inner{padding:32px 80px}
+}
+@media(min-width:1536px){
+  .navbar-inner{padding:0 112px}
+  .hero-inner{padding:0 112px}
+  .hero-visual-wrap img{max-width:1150px}
+  .trusted-inner{padding:0 112px}
+  .services-inner{padding:0 112px}
+  .whychoose-inner{padding:0 112px}
+  .testimonials-inner{padding:0 112px}
+  .testimonials .section-heading{font-size:64px}
+  .testimonials .section-desc{font-size:20px}
+  .contact{padding-left:112px;padding-right:112px}
+  .footer-inner{padding:32px 112px}
+}
+</style>
+</head>
+<body>
+<main style="position:relative;min-height:100vh;width:100%;overflow-x:hidden;background:#fcfbf7">
+
+<!-- ===== NAVBAR ===== -->
+<header class="navbar" id="navbar">
+  <div class="navbar-inner">
+    <a href="/" class="navbar-logo">
+      <img src="images/logo.png" alt="Dexze Logo" width="120" height="32">
+    </a>
+    <a href="#contact" class="navbar-cta">Book a Call</a>
+  </div>
+</header>
+
+<!-- ===== HERO ===== -->
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-content">
+      <h1>
+        Websites That Turn<br>
+        Visitors Into <span class="highlight">Customers
+          <svg viewBox="0 0 200 80" fill="none" preserveAspectRatio="none"><path d="M 180,25 C 120,5 20,5 15,35 C 5,65 90,80 170,60 C 200,50 200,25 180,20" stroke="#e35238" stroke-width="3" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg>
+        </span>.
+      </h1>
+      <p class="hero-desc">Dexze creates high-converting, fast, and modern websites that help your<br>business grow online.</p>
+      <div class="hero-cta-link">
+        <a href="#contact">
+          <span class="arrow">→</span> GET FREE CONSULTATION
+        </a>
+        <a href="#services">
+          <span class="arrow">→</span> VIEW OUR SERVICES
+        </a>
+      </div>
+    </div>
+    <div class="hero-image-bg">
+      <img src="images/hero.png" alt="Dexze Hero">
+    </div>
+  </div>
+</section>
+
+<!-- ===== SERVICES ===== -->
+<section class="services" id="services">
+  <div class="services-inner">
+    <div class="section-header">
+      <h2 class="section-heading">Digital Solutions Designed <span class="italic">To Help Brands Grow</span></h2>
+      <p class="section-desc">We create modern, high-performing websites that combine strategy, design, and technology to deliver impactful digital experiences.</p>
+    </div>
+    <div class="services-eyebrow">Our Services</div>
+    <div class="services-grid">
+      <!-- Service 1 -->
+      <div class="service-card">
+        <div class="service-step">01 — Tell us what's next</div>
+        <h3 class="service-title">Branding &amp; Design</h3>
+        <ul class="service-list">
+          <li><div class="service-dot"></div> Branding</li>
+          <li><div class="service-dot"></div> Graphic Design</li>
+          <li><div class="service-dot"></div> UI UX Design</li>
+          <li><div class="service-dot"></div> Creative Design</li>
+          <li><div class="service-dot"></div> Collateral Design</li>
+        </ul>
+      </div>
+      <!-- Service 2 -->
+      <div class="service-card">
+        <div class="service-step">02 — We architect it</div>
+        <h3 class="service-title">Digital Marketing</h3>
+        <ul class="service-list">
+          <li><div class="service-dot"></div> Social Media Management</li>
+          <li><div class="service-dot"></div> PPC Campaigns</li>
+          <li><div class="service-dot"></div> SEO</li>
+          <li><div class="service-dot"></div> Content Marketing</li>
+          <li><div class="service-dot"></div> Email Marketing</li>
+        </ul>
+      </div>
+      <!-- Service 3 -->
+      <div class="service-card">
+        <div class="service-step">03 — You run it</div>
+        <h3 class="service-title">Development &amp; More</h3>
+        <ul class="service-list">
+          <li><div class="service-dot"></div> Web App's</li>
+          <li><div class="service-dot"></div> Mobile App's</li>
+          <li><div class="service-dot"></div> Photography</li>
+          <li><div class="service-dot"></div> Video &amp; Production</li>
+          <li><div class="service-dot"></div> OOH</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== WHY CHOOSE DEXZE ===== -->
+<section class="whychoose" id="about">
+  <div class="whychoose-inner">
+    <div class="whychoose-layout">
+      <div class="whychoose-left">
+        <p class="whychoose-eyebrow">WHY CHOOSE DEXZE</p>
+        <h2 class="whychoose-heading">Built for Growth.<br><span class="italic">Designed to Lead.</span></h2>
+        <p class="whychoose-desc">At Dexze, we combine strategy, design, and technology to create digital experiences that drive real business impact.</p>
+        <div class="whychoose-stats">
+          <div class="stat-item">
+            <div class="stat-icon"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/><rect width="20" height="14" x="2" y="6" rx="2"/></svg></div>
+            <h3 class="stat-number"><span class="counter" data-target="50">0</span>+</h3>
+            <p class="stat-label">Projects Delivered</p>
+          </div>
+          <div class="stat-item">
+            <div class="stat-icon"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></div>
+            <h3 class="stat-number"><span class="counter" data-target="99">0</span>%</h3>
+            <p class="stat-label">Client Satisfaction</p>
+          </div>
+          <div class="stat-item">
+            <div class="stat-icon"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg></div>
+            <h3 class="stat-number"><span class="counter" data-target="5">0</span>+</h3>
+            <p class="stat-label">Years of Excellence</p>
+          </div>
+        </div>
+        <div class="whychoose-cta">
+          <a href="#contact">
+            Let's Build Something Great <span class="arrow">→</span>
+          </a>
+        </div>
+      </div>
+      <div class="whychoose-features">
+        <!-- Feature 1 -->
+        <div class="feature-row">
+          <div class="feature-number">01</div>
+          <div class="feature-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/></svg>
+          </div>
+          <div class="feature-content">
+            <h3 class="feature-title">Modern Premium Design</h3>
+            <p class="feature-desc">Clean, visually engaging websites that build trust and elevate your brand identity.</p>
+          </div>
+        </div>
+        <!-- Feature 2 -->
+        <div class="feature-row">
+          <div class="feature-number">02</div>
+          <div class="feature-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+          </div>
+          <div class="feature-content">
+            <h3 class="feature-title">Fast Performance</h3>
+            <p class="feature-desc">Lightning-fast websites optimized for speed, engagement, and higher conversions.</p>
+          </div>
+        </div>
+        <!-- Feature 3 -->
+        <div class="feature-row">
+          <div class="feature-number">03</div>
+          <div class="feature-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+          </div>
+          <div class="feature-content">
+            <h3 class="feature-title">Fully Responsive</h3>
+            <p class="feature-desc">Seamless experiences across desktop, tablet, and mobile devices.</p>
+          </div>
+        </div>
+        <!-- Feature 4 -->
+        <div class="feature-row" style="border-bottom:1px solid rgba(0,0,0,.08)">
+          <div class="feature-number">04</div>
+          <div class="feature-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+          </div>
+          <div class="feature-content">
+            <h3 class="feature-title">SEO Friendly Structure</h3>
+            <p class="feature-desc">Built with SEO best practices to improve visibility and rank higher on search engines.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== TRUSTED BY ===== -->
+<section class="trusted" id="trusted">
+  <div class="trusted-inner">
+    <div class="trusted-label">
+      <p>Trusted by growing brands worldwide</p>
+    </div>
+    <div class="trusted-logos">
+      <div class="trusted-logo"><img src="images/client-logos/BTSSingapore.png" alt="BTS Singapore"></div>
+      <div class="trusted-logo"><img src="images/client-logos/adithyabuilders.jpg" alt="Adithya Builders"></div>
+      <div class="trusted-logo"><img src="images/client-logos/healthcare.jpg" alt="Healthcare"></div>
+      <div class="trusted-logo"><img src="images/client-logos/hesed.jpg" alt="Hesed"></div>
+      <div class="trusted-logo"><img src="images/client-logos/manifold.jpg" alt="Manifold"></div>
+      <div class="trusted-logo"><img src="images/client-logos/meatzo.jpg" alt="Meatzo"></div>
+      <div class="trusted-logo"><img src="images/client-logos/missab.jpg" alt="Miss Ab"></div>
+      <div class="trusted-logo"><img src="images/client-logos/nidjinthalogo.jpg" alt="Nidjintha"></div>
+      <div class="trusted-logo"><img src="images/client-logos/BTSSingapore.png" alt="BTS Singapore"></div>
+      <div class="trusted-logo"><img src="images/client-logos/adithyabuilders.jpg" alt="Adithya Builders"></div>
+      <div class="trusted-logo"><img src="images/client-logos/healthcare.jpg" alt="Healthcare"></div>
+      <div class="trusted-logo"><img src="images/client-logos/hesed.jpg" alt="Hesed"></div>
+      <div class="trusted-logo"><img src="images/client-logos/manifold.jpg" alt="Manifold"></div>
+      <div class="trusted-logo"><img src="images/client-logos/meatzo.jpg" alt="Meatzo"></div>
+      <div class="trusted-logo"><img src="images/client-logos/missab.jpg" alt="Miss Ab"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== TESTIMONIALS ===== -->
+<section class="testimonials" id="testimonials">
+  <div class="testimonials-inner">
+    <div class="section-header">
+      <p class="section-eyebrow">TESTIMONIALS</p>
+      <h2 class="section-heading">Real Stories. <span class="italic">Real Impact.</span> Real Results.</h2>
+      <p class="section-desc">We partner with startups, brands, and businesses to create premium digital experiences that drive real results.</p>
+    </div>
+    <div class="testimonials-grid">
+
+      <!-- Testimonial 1 -->
+      <div class="testimonial-item">
+        <div class="testimonial-quote-icon">“</div>
+        <h3 class="testimonial-title">The conversion rate on our new site is night and day.</h3>
+        <p class="testimonial-review">Dexze didn't just build a website; they built a growth engine. Our bounce rate dropped by 40% in the first month, and the design perfectly captures our high-end brand identity.</p>
+        <div class="testimonial-user">
+          <div class="testimonial-avatar"><img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?q=80&w=150&auto=format&fit=crop" alt="Sarah Chen"></div>
+          <div>
+            <div class="testimonial-name">Sarah Chen</div>
+            <div class="testimonial-role">CEO of TechFlow</div>
+          </div>
+        </div>
+      </div>
+      <!-- Testimonial 2 -->
+      <div class="testimonial-item">
+        <div class="testimonial-quote-icon">“</div>
+        <h3 class="testimonial-title">Finally, an agency that understands both design and speed.</h3>
+        <p class="testimonial-review">Most designers sacrifice performance for looks. Dexze gave us both. Our site scores 99+ on Core Web Vitals while looking stunning.</p>
+        <div class="testimonial-user">
+          <div class="testimonial-avatar"><img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?q=80&w=150&auto=format&fit=crop" alt="Marcus Miller"></div>
+          <div>
+            <div class="testimonial-name">Marcus Miller</div>
+            <div class="testimonial-role">Founder, Zenith Agency</div>
+          </div>
+        </div>
+      </div>
+      <!-- Testimonial 3 -->
+      <div class="testimonial-item">
+        <div class="testimonial-quote-icon">“</div>
+        <h3 class="testimonial-title">An absolute game-changer for our lead generation strategy.</h3>
+        <p class="testimonial-review">We've worked with several agencies, but none have matched the strategic depth and execution of Dexze. The new landing pages they built for us have halved our cost-per-acquisition.</p>
+        <div class="testimonial-user">
+          <div class="testimonial-avatar"><img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?q=80&w=150&auto=format&fit=crop" alt="Elena Rodriguez"></div>
+          <div>
+            <div class="testimonial-name">Elena Rodriguez</div>
+            <div class="testimonial-role">Marketing Director @ Verve</div>
+          </div>
+        </div>
+      </div>
+      <!-- Testimonial 4 -->
+      <div class="testimonial-item">
+        <div class="testimonial-quote-icon">“</div>
+        <h3 class="testimonial-title">The most seamless web project I've ever been part of.</h3>
+        <p class="testimonial-review">Professional, detail-oriented, and fast. They managed to launch our entire corporate site ahead of schedule without cutting any corners.</p>
+        <div class="testimonial-user">
+          <div class="testimonial-avatar"><img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?q=80&w=150&auto=format&fit=crop" alt="James Wilson"></div>
+          <div>
+            <div class="testimonial-name">James Wilson</div>
+            <div class="testimonial-role">Director of Wilson & Co</div>
+          </div>
+        </div>
+      </div>
+      <!-- Testimonial 5 -->
+      <div class="testimonial-item">
+        <div class="testimonial-quote-icon">“</div>
+        <h3 class="testimonial-title">Exceptional design quality that truly stands out.</h3>
+        <p class="testimonial-review">The attention to detail is remarkable. Every interaction feels intentional and high-end. Dexze is easily our top choice for any future digital projects.</p>
+        <div class="testimonial-user">
+          <div class="testimonial-avatar"><img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=150&auto=format&fit=crop" alt="Aria Gupta"></div>
+          <div>
+            <div class="testimonial-name">Aria Gupta</div>
+            <div class="testimonial-role">Founder of Nexa</div>
+          </div>
+        </div>
+      </div>
+      <!-- Testimonial 6 -->
+      <div class="testimonial-item">
+        <div class="testimonial-quote-icon">“</div>
+        <h3 class="testimonial-title">The best investment we've made in our online presence.</h3>
+        <p class="testimonial-review">Dexze didn't just meet our expectations; they completely redefined them. The user engagement on our platform has skyrocketed since the launch.</p>
+        <div class="testimonial-user">
+          <div class="testimonial-avatar"><img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=150&auto=format&fit=crop" alt="David Park"></div>
+          <div>
+            <div class="testimonial-name">David Park</div>
+            <div class="testimonial-role">CTO of Innovate Inc.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="testimonials-divider"></div>
+</section>
+
+<!-- ===== CONTACT ===== -->
+<section class="contact" id="contact">
+
+  <div class="contact-header">
+    <p class="section-eyebrow">Get in Touch</p>
+    <h2 class="contact-heading">Let's Build Something<br>Exceptional <span class="italic">Together</span></h2>
+  </div>
+  <div class="contact-layout">
+    <!-- Left -->
+    <div class="contact-left">
+
+      <div class="contact-left-inner">
+        <h3>Let's Talk About<br>Your Next Project</h3>
+        <p class="contact-left-desc">We help startups and businesses create modern websites focused on growth, conversions, and premium user experience.</p>
+        <div class="contact-info-list">
+          <!-- Email -->
+          <div class="contact-info-item">
+            <div class="contact-info-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+            </div>
+            <div>
+              <p class="contact-info-label">Email Address</p>
+              <a href="mailto:hello@dexze.com" class="contact-info-value">hello@dexze.com</a>
+            </div>
+          </div>
+          <!-- Response Time -->
+          <div class="contact-info-item">
+            <div class="contact-info-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            </div>
+            <div>
+              <p class="contact-info-label">Response Time</p>
+              <span class="contact-info-value">Within 24 Hours</span>
+            </div>
+          </div>
+          <!-- Project Turnaround -->
+          <div class="contact-info-item">
+            <div class="contact-info-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"/></svg>
+            </div>
+            <div>
+              <p class="contact-info-label">Project Turnaround</p>
+              <span class="contact-info-value">Fast &amp; Reliable</span>
+            </div>
+          </div>
+        </div>
+        <div class="contact-socials">
+          <a href="#" class="social-link" aria-label="Instagram">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>
+          </a>
+          <a href="#" class="social-link" aria-label="LinkedIn">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg>
+          </a>
+          <a href="#" class="social-link" aria-label="Twitter">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 4s-.7 2.1-2 3.4c1.6 10-9.4 17.3-18 11.6 2.2.1 4.4-.6 6-2C3 15.5.5 9.6 3 5c2.2 2.6 5.6 4.1 9 4-.9-4.2 4-6.6 7-3.8 1.1 0 3-1.2 3-1.2z"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+    <!-- Right Form -->
+    <div class="contact-right">
+
+      <form id="contactForm" class="contact-form">
+        <div class="form-row form-row-2">
+          <div class="form-group">
+            <label class="form-label" for="name">Full Name</label>
+            <input class="form-input" type="text" id="name" name="name" placeholder="John Doe" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="email">Email Address</label>
+            <input class="form-input" type="email" id="email" name="email" placeholder="you@example.com" required>
+          </div>
+        </div>
+        <div class="form-row form-row-2 form-mt">
+          <div class="form-group">
+            <label class="form-label" for="mobile">Mobile Number</label>
+            <input class="form-input" type="tel" id="mobile" name="mobile" placeholder="+91 9876543210" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="budget">Budget</label>
+            <input class="form-input" type="text" id="budget" name="budget" placeholder="e.g. 5000" required>
+          </div>
+        </div>
+        <div class="form-mt">
+          <label class="form-label" for="service">Service</label>
+          <select class="form-select" id="service" name="service" required>
+            <option value="">Select a service</option>
+            <option value="Branding and Design">Branding and Design</option>
+            <option value="Digital Marketing">Digital Marketing</option>
+            <option value="Development and more">Development and more</option>
+          </select>
+        </div>
+        <div class="form-mt">
+          <label class="form-label" for="message">Message</label>
+          <textarea class="form-textarea" id="message" name="message" rows="6" placeholder="Tell us about your project..." required></textarea>
+        </div>
+        <button type="submit" class="btn-submit" id="submitBtn">
+          <span id="submitText">Send Message</span>
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+        </button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer class="footer">
+  <div class="footer-glow"></div>
+  <div class="footer-inner">
+    <p class="footer-copyright">&copy; 2026 <a href="https://dexze.com" target="_blank" rel="noopener noreferrer">Dexze</a>. All rights reserved.</p>
+    <div class="footer-links">
+      <a href="privacy-policy.html" class="footer-link">Privacy Policy</a>
+      <a href="terms.html" class="footer-link">Terms</a>
+    </div>
+  </div>
+</footer>
+
+</main>
+
+<!-- Toast Container -->
+<div class="toast-container" id="toastContainer"></div>
+
+<script>
+/* ===== NAVBAR SCROLL HIDE/SHOW ===== */
+(function(){
+  var navbar = document.getElementById('navbar');
+  var lastScrollY = window.scrollY;
+  window.addEventListener('scroll', function(){
+    if(window.scrollY > lastScrollY){
+      navbar.classList.add('hidden');
+    } else {
+      navbar.classList.remove('hidden');
+    }
+    lastScrollY = window.scrollY;
+  });
+})();
+
+/* ===== TOAST NOTIFICATIONS ===== */
+function showToast(message, type){
+  var container = document.getElementById('toastContainer');
+  var toast = document.createElement('div');
+  toast.className = 'toast ' + type;
+  toast.textContent = message;
+  container.appendChild(toast);
+  setTimeout(function(){
+    toast.classList.add('hide');
+    setTimeout(function(){ toast.remove(); }, 300);
+  }, 3000);
+}
+
+/* ===== BUDGET FIELD: NUMBERS ONLY ===== */
+document.getElementById('budget').addEventListener('input', function(e){
+  this.value = this.value.replace(/[^0-9]/g, '');
+});
+
+/* ===== CONTACT FORM SUBMISSION ===== */
+document.getElementById('contactForm').addEventListener('submit', function(e){
+  e.preventDefault();
+  var btn = document.getElementById('submitBtn');
+  var btnText = document.getElementById('submitText');
+  btn.disabled = true;
+  btnText.textContent = 'Sending...';
+
+  var formURL = 'https://formsubmit.co/ajax/vardhan.thadala23@gmail.com';
+  var fd = new FormData();
+  fd.append('name', document.getElementById('name').value);
+  fd.append('email', document.getElementById('email').value);
+  fd.append('mobile', document.getElementById('mobile').value);
+  fd.append('budget', document.getElementById('budget').value);
+  fd.append('service', document.getElementById('service').value || 'Development and more');
+  fd.append('message', document.getElementById('message').value);
+  fd.append('_subject', 'New Lead from Dexze Website!');
+  fd.append('_captcha', 'false');
+  fd.append('_template', 'box');
+
+  fetch(formURL, { 
+    method: 'POST', 
+    body: fd 
+  })
+    .then(function(response) {
+      if(response.ok) return response.json();
+      throw new Error('Network error');
+    })
+    .then(function(data){
+      showToast('Message sent successfully!', 'success');
+      document.getElementById('contactForm').reset();
+    })
+    .catch(function(){
+      showToast('Something went wrong.', 'error');
+    })
+    .finally(function(){
+      btn.disabled = false;
+      btnText.textContent = 'Send Message';
+    });
+});
+/* ===== COUNT UP ANIMATION ===== */
+const counters = document.querySelectorAll('.counter');
+const observer = new IntersectionObserver((entries, observer) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      counters.forEach(counter => {
+        const updateCount = () => {
+          const target = +counter.getAttribute('data-target');
+          const count = +counter.innerText;
+          const inc = target / 40;
+          if (count < target) {
+            counter.innerText = Math.ceil(count + inc);
+            setTimeout(updateCount, 30);
+          } else {
+            counter.innerText = target;
+          }
+        };
+        updateCount();
+      });
+      observer.disconnect();
+    }
+  });
+}, { threshold: 0.3 });
+
+const statsSection = document.querySelector('.whychoose-stats');
+if (statsSection) {
+  observer.observe(statsSection);
+}
+</script>
+</body>
+</html>
